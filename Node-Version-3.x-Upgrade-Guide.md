@@ -18,7 +18,38 @@ var twilio = new Twilio(USERNAME, PASSWORD);
 
 ## Accessing Resources
 
+
+
 ## Listing Resources
+There are now 2 ways to get a list of resources: `list` and `each`.
+- `list` will fetch the entire collection of resources and resolves to an array that contains the resources instances.
+```javascript
+var promise = twilio.messages.list();
+promise.then(function(messages) {
+  console.log(messages);
+});
+// [MessageInstance, MessageInstance, MessageInstance, ...]
+```
+
+- `each` will page through the list of resources and call the `callback` function that you passed in with each instance and a `done` function. To stop iteration at any point, call the `done` function.
+```javascript
+twilio.messages.each(function(message) {
+  console.log(message.sid);
+});
+// 'SM123'
+
+var i = 0;
+twilio.messages.each(function(message, done) {
+  console.log(message.sid);
+
+  i++;
+  
+  // break after 10 messages
+  if (i >= 10) {
+    done();
+  }
+});
+```
 
 ### Paging
 One of the biggest advantages of `twilio-node` 3.x is that it automatically handles paging for you! In both `list` and `stream`, you can specify the maximum number of instances to grab (`limit`), and the page size (`pageSize`). The library will take care of everything else.
