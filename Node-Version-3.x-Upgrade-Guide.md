@@ -17,8 +17,36 @@ var twilio = new Twilio(USERNAME, PASSWORD);
 ```
 
 ## Accessing Resources
+```javascript
+// Old
+client.messages('SM123').get(function(err, message) {
+  console.log(message.sid);
+  // SM123
+});
 
+// New
+client.api.v2010.account.messages('SM123').fetch(function(err, message) {
+  console.log(message.sid);
+  // SM123
+});
+// or
+client.messages('SM123').fetch(function(err, message) {
+  console.log(message.sid);
+  // SM123
+});
+```
+The new library makes Twilio API subdomains (Lookups, Trunking, Monitor, etc) first-class citizens. You can now also pin your interactions to the Twilio API to specific versions of that API (so here, .v2010. ensures we always talk to the 2010-04-01 version of the API). This allows you to migrate portions of your code to future versions independently without having to do a full upgrade when you update the library.
 
+You'll also notice that `get` has been updated to `fetch`. We updated the library to use `fetch`, `create`, `update`, and `remove` to be explicit about what action you are taking.
+
+### Promises
+You may also use promises to interact with `twilio-node`:
+```javascript
+var promise = twilio.messages('SM123').fetch();
+promise.then(function(message) {
+  console.log(message.sid);
+});
+```
 
 ## Listing Resources
 There are now 2 ways to get a list of resources: `list` and `each`.
@@ -75,8 +103,6 @@ promise.then(function(messages) {
 });
 // 100
 ```
-
-## Proper Types
 
 ## Configurable HTTP Client
 You can now plug your own HTTP client into the `Twilio` client! Just pass a client that conforms to the `RequestClient` interface and pass it in when you initialize `Twilio`.
