@@ -15,9 +15,6 @@ Now, in `twilio-node` 3.x, there is only 1 object to import and initialize:
 var Twilio = require('twilio');
 var twilio = new Twilio(USERNAME, PASSWORD);
 ```
-```
-this is a POC by Mohammad Owais
-```
 ## Accessing Resources
 ```javascript
 // Old
